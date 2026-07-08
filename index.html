@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Application éducative pour pratiquer les pronoms relatifs simples qui, que, où et dont."
+    />
+    <title>Pronoms relatifs simples</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="homeScreen" class="home-screen" aria-labelledby="pageTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">Grammaire française</p>
+          <h1 id="pageTitle">Pronoms relatifs simples : qui, que, où, dont</h1>
+          <p>
+            Lis les règles, commence l'exercice, puis complète chaque phrase
+            avec le pronom relatif correct.
+          </p>
+        </div>
+
+        <section class="rules-window" aria-labelledby="rulesTitle">
+          <div class="window-bar" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <h2 id="rulesTitle">Règles rapides</h2>
+          <dl>
+            <div>
+              <dt>qui</dt>
+              <dd>remplace le sujet : la personne qui parle.</dd>
+            </div>
+            <div>
+              <dt>que</dt>
+              <dd>remplace le complément direct : la vidéo que je regarde.</dd>
+            </div>
+            <div>
+              <dt>où</dt>
+              <dd>indique un lieu ou un moment : la plateforme où je passe du temps.</dd>
+            </div>
+            <div>
+              <dt>dont</dt>
+              <dd>remplace un complément introduit par de : le sujet dont on parle.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="home-actions">
+          <button id="startButton" type="button">Commencer</button>
+          <button id="homeResetButton" class="secondary-button" type="button">Réinitialiser</button>
+        </div>
+      </section>
+
+      <section id="exerciseScreen" class="exercise-screen is-hidden" aria-label="Exercice de grammaire">
+        <header class="exercise-header">
+          <div>
+            <p class="eyebrow">Exercice 1</p>
+            <h2>Choisis le bon pronom relatif</h2>
+          </div>
+
+          <div class="exercise-tools">
+            <button id="backHomeButton" class="secondary-button" type="button">Accueil</button>
+
+            <div class="score-panel" aria-label="Progression de l'exercice">
+              <span id="progressLabel">Question 1 sur 10</span>
+              <strong id="scoreLabel">0 bonne réponse</strong>
+              <div class="progress-track" aria-hidden="true">
+                <span id="progressBar"></span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <article class="exercise-card" aria-live="polite">
+          <div class="question-topline">
+            <span id="questionNumber">Phrase 1</span>
+            <span id="statusBadge">Choisis une réponse</span>
+          </div>
+
+          <p id="questionText" class="question-text"></p>
+
+          <div class="choice-grid" role="group" aria-label="Choix de réponse">
+            <button class="choice-button" type="button" data-answer="qui">qui</button>
+            <button class="choice-button" type="button" data-answer="que">que</button>
+            <button class="choice-button" type="button" data-answer="où">où</button>
+            <button class="choice-button" type="button" data-answer="dont">dont</button>
+          </div>
+
+          <div id="feedbackBox" class="feedback-box is-muted">
+            Choisis le pronom qui complète le mieux la phrase.
+          </div>
+
+          <div class="actions">
+            <button id="prevButton" class="secondary-button" type="button">Précédent</button>
+            <button id="nextButton" type="button">Suivant</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="summaryPanel" class="summary-panel is-hidden" aria-live="polite">
+        <div>
+          <p class="eyebrow">Correction</p>
+          <h2 id="summaryTitle">Résultat</h2>
+          <p id="summaryText"></p>
+          <ol id="correctionList" class="correction-list"></ol>
+        </div>
+        <button id="restartButton" type="button">Réinitialiser</button>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
